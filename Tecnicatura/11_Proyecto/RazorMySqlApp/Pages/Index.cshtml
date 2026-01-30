@@ -1,0 +1,41 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Lista de Personas</h1>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th class="text-center">Acciones</th>
+                <th> </th>
+            </tr>
+        </thead>
+        <tbody>
+    @foreach (var c in Model.Personas)
+    {
+            <tr>
+                <td>@c.idPersonas</td>
+                <td>@c.Nombre</td>
+                <td>@c.Edad</td>
+                <td class="text-center">
+                    <button class="btn btn-primary" onclick="location.href='/Personas/Edit/Edit?id=@c.idPersonas'">Editar</button>
+                </td>
+                <td>
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@c.idPersonas" onsubmit="return confirm('¿Estás seguro de que deseas eliminar esta persona?');"> 
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+    }
+        </tbody>
+    </table>
+
+    <a href="/Personas/Create/Create" class="btn btn-success">Crear Persona</a>
+
+</div>
